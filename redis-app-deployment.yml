@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-app-deployment
+  labels:
+    name: redis-app
+    author: Tawfeeq
+spec:
+  selector:
+    matchLabels:
+      name: redis-app
+  template:
+    metadata:
+      labels:
+        name: redis-app
+    spec:
+      containers:
+        - name: redis-app
+          image: redis
+          ports:
+            - containerPort: 6379
+
